@@ -12,7 +12,29 @@ Built to follow **NIST SP 800-63B-4**, finalized in July 2025, which puts length
 - **Passphrase support.** `correct-horse-battery-staple` scores well, as it should
 - **Have I Been Pwned breach check.** Uses k-anonymity, so your password never leaves your computer
 - **Generator.** 20-character random passwords, 5-word passphrases, or 6-digit PINs, using Python's cryptographically secure `secrets` module
+## ⚡ Try it in 2 minutes
 
+**In your browser (no install):** click the green **Code** button → **Codespaces** → **Create codespace on main**. When the terminal opens, run:
+
+```bash
+python password_checker.py
+```
+
+**On your computer (Python 3.8+, no extra libraries needed):**
+
+```bash
+git clone https://github.com/YOUR_USERNAME/password-strength-checker.git
+cd password-strength-checker
+python password_checker.py
+```
+
+**Things to try:**
+- `P@ssw0rd123!` looks complex, but it's rated weak and shows up in real data breaches
+- `correct-horse-battery-staple` is long and simple, and it's rated strong
+- Type `generate` and choose `2` for a memorable passphrase
+- Type `quit` to exit
+
+> Your password is never sent anywhere. The breach check shares only the first 5 characters of a hash.
 ## 🧠 How Scoring Works (out of 7)
 
 | Check | Points |
