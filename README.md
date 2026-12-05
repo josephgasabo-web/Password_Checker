@@ -8,33 +8,11 @@ Built to follow **NIST SP 800-63B-4**, finalized in July 2025, which puts length
 
 - **Length-first scoring.** Flags anything under 15 characters, NIST's minimum when a password is the only login factor
 - **Substitution-aware blocklist.** Recognizes that `P@ssw0rd` is still just `password`
-- **Weak pattern detection.** Catches repeated characters, keyboard runs like `qwer`, and years like `2024`
+- **Weak pattern detection.** Catches repeated characters, keyboard runs like `qwer`, number runs like `123` or `321`, and years like `2024`
 - **Passphrase support.** `correct-horse-battery-staple` scores well, as it should
 - **Have I Been Pwned breach check.** Uses k-anonymity, so your password never leaves your computer
 - **Generator.** 20-character random passwords, 5-word passphrases, or 6-digit PINs, using Python's cryptographically secure `secrets` module
-## ⚡ Try it in 2 minutes
 
-**In your browser (no install):** click the green **Code** button → **Codespaces** → **Create codespace on main**. When the terminal opens, run:
-
-```bash
-python password_checker.py
-```
-
-**On your computer (Python 3.8+, no extra libraries needed):**
-
-```bash
-git clone https://github.com/josephgasabo-web/password-strength-checker.git
-cd password-strength-checker
-python password_checker.py
-```
-
-**Things to try:**
-- `P@ssw0rd123!` looks complex, but it's rated weak and shows up in real data breaches
-- `correct-horse-battery-staple` is long and simple, and it's rated strong
-- Type `generate` and choose `2` for a memorable passphrase
-- Type `quit` to exit
-
-> Your password is never sent anywhere. The breach check shares only the first 5 characters of a hash.
 ## 🧠 How Scoring Works (out of 7)
 
 | Check | Points |
@@ -68,12 +46,12 @@ A password built on a common word can never rate above **Weak**, and any passwor
 Requires Python 3.8+ and nothing else; it uses only built-in modules.
 
 ```bash
-git clone https://github.com/josephgasabo-web/password-strength-checker.git
-cd password-strength-checker
+git clone https://github.com/josephgasabo-web/Password_Checker.git
+cd Password_Checker
 python password_checker.py
 ```
 
-Type a password to check it, `generate` to create one, or `quit` to exit.
+Type a password to check it (it stays hidden while you type), `generate` to create one, or `quit` to exit.
 
 ## 💻 Example Output
 
@@ -83,8 +61,8 @@ Type a password to check it, `generate` to create one, or `quit` to exit.
 ==========================================================
   Input    : ************
   Strength : 🔴 VERY WEAK (found in breaches)
-  Score    : 4/7
-  [████░░░]
+  Score    : 3/7
+  [███░░░░]
 ----------------------------------------------------------
   🌐 Breach check: 🚨 Seen 2,341 times in data breaches!   (example count)
 ----------------------------------------------------------
@@ -93,6 +71,7 @@ Type a password to check it, `generate` to create one, or `quit` to exit.
     ❌ Only 12 characters. NIST requires 15+ when a password is your only login factor
     ❌ Built on the common word 'password'. Swapping letters for symbols
        (like @ for a) does not fool attackers
+    ❌ Contains a number sequence ('123')
 ==========================================================
 ```
 
