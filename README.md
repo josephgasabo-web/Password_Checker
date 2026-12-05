@@ -23,7 +23,7 @@ python password_checker.py
 **On your computer (Python 3.8+, no extra libraries needed):**
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/password-strength-checker.git
+git clone https://github.com/josephgasabo-web/password-strength-checker.git
 cd password-strength-checker
 python password_checker.py
 ```
@@ -68,7 +68,7 @@ A password built on a common word can never rate above **Weak**, and any passwor
 Requires Python 3.8+ and nothing else; it uses only built-in modules.
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/password-strength-checker.git
+git clone https://github.com/josephgasabo-web/password-strength-checker.git
 cd password-strength-checker
 python password_checker.py
 ```
